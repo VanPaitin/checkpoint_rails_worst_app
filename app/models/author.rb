@@ -1,21 +1,16 @@
 class Author < ApplicationRecord
   has_many :articles
 
+  self.per_page = 100
   def self.generate_authors(count = 1000)
-    count.times do
-      FactoryBot.create(:author_with_articles)
-    end
+    FactoryBot.create_list(:author_with_articles, count)
   end
 
   def self.most_prolific_writer
-    all.sort_by { |a| a.articles.count }.last
+    joins(:articles).group("authors.id").order("COUNT(author_id) DESC").first
   end
 
   def self.with_most_upvoted_article
-    all.sort_by do |auth|
-      auth.articles.sort_by do |art|
-        art.upvotes
-      end.last
-    end.last.name
+    joins(:articles).where.not(articles: { upvotes: nil }).order(articles: { upvotes: :desc }).first.name
   end
 end

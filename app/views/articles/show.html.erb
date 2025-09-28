@@ -9,7 +9,7 @@
     <li>No comments yet. Be the first to comment!</li>
   <% else %>
     <% @article.comments.each do |com| %>
-       <li> <%= com.body.html_safe %></li>
+      <li><%= sanitize(com.body) %></li>
       <% end %>
   <% end %>
 </ul>

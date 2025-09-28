@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2015_09_03_144122) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_25_224725) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,6 +21,8 @@ ActiveRecord::Schema[8.0].define(version: 2015_09_03_144122) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "upvotes"
+    t.index ["author_id"], name: "index_articles_on_author_id"
+    t.index ["upvotes"], name: "index_articles_on_upvotes"
   end
 
   create_table "authors", force: :cascade do |t|
@@ -35,6 +37,7 @@ ActiveRecord::Schema[8.0].define(version: 2015_09_03_144122) do
     t.bigint "article_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["article_id"], name: "index_comments_on_article_id"
   end
 
   add_foreign_key "articles", "authors"
